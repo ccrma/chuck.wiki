@@ -1,0 +1,24 @@
+# ChucK Meta-Engineering
+
+## Testing/Continuous Integration
+
+ChucK has a dedicated testing suite under [`src/test`](../blob/master/src/test). 
+A test script, [`test.py`](../blob/master/src/test/test.py), will run each test in sequence with a given ChucK binary. 
+`test.py` accepts 2 positional arguments, a `chuck` binary to test (default: system chuck according to the `$PATH` variable) and a directory in which it will recursively search for tests. 
+E.g., assuming you just compiled chuck in the src/ directory, you could fully test the newly compiled executable with `test/test.py ./chuck test/`. 
+There is also a makefile rule that does exactly this, so you can do `make test` to test the latest compile. 
+
+Tests themselves are .ck files that are considered to have succeeded if they print `"success" : (string)` to stderr, i.e. `<<< "success" >>>;` in ChucK code. 
+Printing anything else instead of or in addition to this will result in test failure. 
+However tests can specify that a different output is used to indicate success by including that output in a text file that has the same filename as the test except with a .txt extension instead of .ck. 
+See for instance [`147_spork.ck`](../blob/master/src/test/04-Stress/147_spork.ck) and the corresponding text file. 
+
+At this time tests are organized into 4 groups with a directory for each: [01-Basic](../blob/master/src/test/01-Basic) (basic language functionality), [02-UGens](../blob/master/src/test/02-UGens) (test basic code-level functionality of unit generators), [03-Modules](../blob/master/src/test/03-Modules) (test various non-audio modules), and [04-Stress](../blob/master/src/test/04-Stress) (test extreme or edge-case inputs). 
+
+At this time ChucK only uses black-box testing (ensuring that a given ChucK program produces the expected output), but not unit testing or other forms of code testing. Experimental support for audio output testing has been started. 
+
+The full test suite is automatically run on Mac OS X and Linux for every commit using Travis-CI. For more information, see <https://travis-ci.org/ccrma/chuck>. Testing on Travis-CI seems to constantly cause the [osc01.ck](../blob/master/src/test/03-Modules/osc01.ck) test to fail (for reasons unknown). This can be fixed be rerunning the failed test build. 
+
+## Release Engineering
+
+TODO
