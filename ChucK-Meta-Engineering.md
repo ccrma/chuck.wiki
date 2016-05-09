@@ -21,4 +21,13 @@ The full test suite is automatically run on Mac OS X and Linux for every commit 
 
 ## Release Engineering
 
-TODO
+ChucK is released in the form of source code in addition to installer packages that provide pre-built binaries for some platforms. 
+Installers are provided for Mac OS X (.pkg installer) and Windows (.msi installer). 
+The installer includes the `chuck` command line program, [miniAudicle](https://github.com/ccrma/miniAudicle), ChucK's dedicated integrated development/ on-the-fly programming environment, and a "standard" set of chugins (from <https://github.com/ccrma/chugins>). 
+
+A source release can be produced by running `make src-dist` in the [`src/`](../blob/master/src/) directory. 
+This produces a .tgz file named `chuck-W.X.Y.Z.tgz` where "W.X.Y.Z" is the version number specified in the makefile (the `CK_VERSION` variable). 
+This .tgz contains the ChucK source code, examples, and additional metadata in a standardized format and without any stray git artifacts. 
+This source archive can then be uploaded to the ChucK website (typically under `/release/files/` e.g. <http://chuck.stanford.edu/release/files/>). 
+`make src-dist` should work on any platform that includes the standard shell/GNU tools e.g. make, cp, tar, and git. 
+
