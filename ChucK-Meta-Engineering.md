@@ -31,3 +31,11 @@ This .tgz contains the ChucK source code, examples, and additional metadata in a
 This source archive can then be uploaded to the ChucK website (typically under `/release/files/` e.g. <http://chuck.stanford.edu/release/files/>). 
 `make src-dist` should work on any platform that includes the standard shell/GNU tools e.g. make, cp, tar, and git. 
 
+The installer files are built using makefiles that exist in the [miniAudicle source repository](https://github.com/ccrma/miniAudicle/blob/master/installer). 
+There is one folder for Mac and one for Windows. 
+
+To create the installer for Mac, assuming you have checked out the miniAudicle source repo and its submodules, go to `installer/mac` in Terminal. 
+Running `make` will first build miniAudicle and the chuck and chugin builds under its directory tree (e.g. `miniAudicle/src/chuck` and `miniAudicle/src/chugins`). 
+Note that whatever version of chuck the `src/chuck` submodule points to is what will be packaged in the installer. 
+Running `make clean` will clean any by-products of building the installer and the installer itself if it exists. 
+`make clean-all` will not only clean up all of that but also clean any existing builds of miniAudicle and the chuck and chugin builds under its directory tree. 
